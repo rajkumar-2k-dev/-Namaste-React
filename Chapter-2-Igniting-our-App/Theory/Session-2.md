@@ -1,0 +1,342 @@
+# Chapter 02 - Igniting our App
+
+---
+
+## 1. What is NPM?
+
+NPM (Node Package Manager) is the default package manager for Node.js used to install, manage, and handle dependencies in JavaScript applications.It gets installed automatically when we install Node.js.
+
+It provides access to the NPM Registry, which contains thousands of reusable packages and libraries.
+
+We use NPM commands to:
+
+- Install packages
+- Update packages
+- Remove packages
+
+### Example
+
+```bash
+npm install <pakage-name>
+```
+
+### Alternative
+
+- Yarn is another package manager similar to NPM.
+
+---
+
+## 2. How to Initialize NPM?
+
+To create a new Node.js project:
+
+```bash
+npm init
+```
+
+This command creates a `package.json` file.
+
+### Shortcut
+
+```bash
+npm init -y
+```
+
+This skips all setup questions and automatically creates the `package.json` file with default settings.
+
+---
+
+## 3. What is Parcel/Webpack? Why do we need it?
+
+Parcel and Webpack are web application bundlers used to build and optimize applications for development and production.
+
+They take all project files like:
+
+- HTML
+- CSS
+- JavaScript
+- Images
+
+and bundle them together for better performance.
+
+They also provide features like:
+
+- Fast builds
+- Hot Module Replacement (HMR)
+- Minification
+- Image optimization
+- Code splitting
+
+Parcel is popular because it is fast and requires very little configuration.
+
+---
+
+## 4. Features of Parcel
+
+### Parcel Features
+
+- HMR (Hot Module Replacement) - parcel keeps track of file changes via file watcher algorithm and renders the changes in the files
+- File watcher algorithm - made with C++
+- Minification
+- Cleaning our code
+- DEV and production Build
+- Super fast building algorithm
+- Image optimization
+- Caching while development
+- Compresses
+- Compatible with older version of browser
+- HTTPS in dev
+- Port Number
+- Consistent hashing algorithm
+- Zero Configuration
+- Automatic code splitting
+
+---
+
+## 5. Parcel Installation
+
+### Install Parcel
+
+```bash
+npm install -D parcel
+```
+
+`-D` means development dependency.
+
+---
+
+## 6. Parcel Commands
+
+### Development Build
+
+```bash
+npx parcel <entry_point>
+```
+
+### Production Build
+
+```bash
+npx parcel build <entry_point>
+```
+
+---
+
+## 7. What is `.parcel-cache`?
+
+`.parcel-cache` is used by parcel(bundler) to reduce the building time. It stores information about your project when parcel builds it, so that when it rebuilds, it doesn't have to re-parse and re-analyze everything from scratch. It's a key reason why parcel can be so fast in development mode.
+
+---
+
+## 8. What is NPX?
+
+`npx` is a tool that is used to execute the packages. It comes with the npm, when you installed npm above 5.2.0 version then automatically npx will installed. It is an npm package runner that can execute any package that you want from the npm registry without even installing that package.
+
+### Example
+
+```bash
+npx parcel <entry_point>
+```
+
+---
+
+## 9. Difference Between dependencies and devDependencies
+
+### dependencies
+
+**Dependencies** are the packages required for the application to run in production. These include core libraries and frameworks like React, Angular, Vue, or Express, which are necessary for the app to work properly.
+
+### Install as Dependency
+
+```bash
+npm install <package-name>
+```
+
+---
+
+### devDependencies
+
+**DevDependencies** are the packages that are only needed during development. These include tools like Parcel, Webpack, Vite, and testing libraries like Mocha. They are not required in production.
+
+### Install as Dev Dependency
+
+```bash
+npm install --save-dev <package-name>
+```
+
+---
+
+## 10. What is Tree Shaking?
+
+Tree Shaking is the process of removing unused code from the final production build.
+
+This helps reduce bundle size and improves application performance.
+
+---
+
+## 11. What is Hot Module Replacement (HMR)?
+
+HMR updates modules in the browser without refreshing the entire page.
+
+### Benefits
+
+- Faster development
+- Saves application state
+- Instant updates in browser
+
+---
+
+## 12. Favorite 5 Superpowers of Parcel
+
+### 1. Hot Module Replacement (HMR)
+
+Updates changes without full page reload.
+
+### 2. File Watching
+
+Automatically detects file changes.
+
+### 3. Minification
+
+Reduces file size by removing unnecessary code.
+
+### 4. Image Optimization
+
+Optimizes images automatically.
+
+### 5. Caching
+
+Improves build speed using cached files.
+
+---
+
+## 13. What is `.gitignore`?
+
+`.gitignore` is a file used to tell Git which files and folders should not be pushed to GitHub.
+
+### Common Files to Ignore
+
+- node_modules
+- .env
+- cache files
+
+### Example
+
+```gitignore
+node_modules
+.env
+dist
+```
+
+### Important
+
+Do not ignore:
+
+- package.json
+- package-lock.json
+
+---
+
+## 14. Difference Between package.json and package-lock.json
+
+### package.json
+
+- It is required in every project
+- Contains basic information about the project (name, version, scripts)
+- Lists all dependencies used in the project
+- We can manually edit this file
+
+---
+
+### package-lock.json
+
+- It is automatically generated by npm
+- Created when we install or update packages
+- Stores exact versions of all dependencies
+- Ensures same dependency versions for all developers
+- Helps in consistent builds across environments
+- Should not be modified manually
+
+---
+
+## 15. What is `^` and `~` in package.json?
+
+### `^` (Caret)
+
+Updates:
+
+- Minor versions
+- Patch versions
+
+Example:
+
+```json
+"react": "^18.2.0"
+```
+
+---
+
+### `~` (Tilde)
+
+Updates:
+
+- Only patch versions
+
+Example:
+
+```json
+"react": "~18.2.0"
+```
+
+---
+
+## 16. Why should we not modify package-lock.json?
+
+`package-lock.json` is automatically managed by npm.
+
+It keeps dependency versions consistent across all systems.
+
+Changing it manually may create dependency issues.
+
+---
+
+## 17. What is node_modules?
+
+- node_modules is a folder that stores all the external packages used in a project.
+- When we run `npm install`, all dependencies are downloaded from the internet and saved in this folder.
+
+It acts like a cache for project dependencies.
+
+### Important point:
+
+- We should NOT push node_modules to GitHub because it is very large in size (can be 100MB or more).
+- It can be easily recreated using `npm install`, so there is no need to upload it.
+
+---
+
+## 18. What is the dist folder?
+
+The `dist` folder contains the production-ready optimized build of the application.
+
+It includes:
+
+- Minified files
+- Optimized code
+- Bundled assets
+
+This is the folder deployed to production.
+
+---
+
+## 19. What is Browserslist?
+
+Browserslist is a tool that allows specifying which browsers should be supported in your frontend app by specifying "queries" in a config file. It's used by frameworks/libraries such as React, Angular and Vue, but it's not limited to them.
+
+### Example
+
+```json
+"browserslist": [
+  "last 2 versions"
+]
+```
+
+---
